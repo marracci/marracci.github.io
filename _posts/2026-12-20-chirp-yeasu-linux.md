@@ -1,0 +1,72 @@
+---
+layout: post
+title: "Serial Connection Setup for Yaesu HT with CHIRP on Linux"
+date: 2026-12-20 07:45:00 -0700
+published: true
+tags: [geek, ham radio]
+author: B.J. Marraccini
+image: /images/blog/chirp-yeasu-linux.png
+image_alt: "CHIRP Linux Yaesu"
+---
+
+![sota-near-me interface](/images/blog/chirp-yeasu-linux.png)<br><br>
+
+## Why won't CHIRP see my Yaesu HT on Linux?
+
+Continuing with my Linux adventures, I am in the process of designing an HF station. Myfixed VHF-UHF station is built and runs great, and I'd like to expand my shack to include HF capabilities. Part of my design is to utilize my Linux PC for station displays and logging, etc. The first part of that process is to install [CHIRP](https://chirpmyradio.com) for programming my radios. Today, I installed CHIRP and connected my Yaesu Programming Cable so that I could clone my Yaesu HT locally. However, when I connected the cable to my HT and started the cloning process, nothing happened. 
+
+## Install CHIRP
+
+I'm currently running Linux Mint 22.3 Cinnamon 64-bit. I used the on-board Software Manager application to install CHIRP. 
+
+## Yaesu Programming Cable
+
+The programming cable for my HT is [Yaesu's SCU-35](https://www.dxengineering.com/part/yaesu/scu-35/3949822). It is a USB-to-serial cable with a Prolific PL2303 USB-to-serial chip. It is supported by the unmodified drivers USB in Windows and Linux. The cable uses 3.3 V voltage levels and is a two-wire cable, with GND on one wire and TxD and RxD wired together on the other wire. It plugs into the radio's "MIC" jack using a 2.5mm TRS plug. This cable, by the way, works great on my MacBook Pro  and is what I used on my old windows box.
+
+## Configuring USB port on Linux
+
+As I noted above, when I opened CHIRP and attempted to clone the memories from my FT-65r to my Linux PC, nothing happened. Even though Linux recognized the Serial cable, there still was a permisisons issue.
+
+Step 1 was to **Verify the Assigned Port**
+
+```
+sudo dmesg | grep pl2303
+```
+This would confirm which `/dev/ttyUSB*` port Linux assigned to the cable. I should see a line ending in `pl2303 converteer now attached to ttyUSB0` (or `ttyUSB1`).
+
+![dev/ttyUSB80](verify-port-linux-chirp.png)
+
+The output confirmed that the `pl2303` cable was registered, detected and attached to `ttyUSB0`.
+
+
+Step 2 was to **Grant Serial Port Poermissions**
+
+```
+sudo usermod -a -G dialout $USER
+```
+
+By default, standard user accounts do not have permission to read or write to `/dev/ttyUSB0`. We have to add our user to the `dialout` group, which is a system group that grants non-root users read/write access to serial ports and USB-to-serial devices. Previously this was for dial-up modems in the past; today it is used form hardware, microcontrollers and terminal tools.
+
+To confirm my user was added to the `dialout` group, I piped the output of `groups` to my terminal:
+
+```
+groups | grep -w dialout
+```
+
+Now that the Group chnage has been submitted, I had to reboot my Linux PC for changes to take effect.
+
+## Cloning memories to local
+
+After rebooting, I initiated the CHIRP app and plugged my SCU-35 cable into a USB port. In the `Radio` menu, I selected *Download from Radio*, and chose the `USB Serial Controller (ttyUSB0)` Port. Inserted the programming cable's 2.5mm plug into the radio jack, turned on the HT and clicked *OK* in CHIRP. The memories began to clone from the radio into CHIRP, and I was off to the races.
+
+![chirp-clone](select-port-vendor-model-chirp.png)
+
+Hope this helps you get started with your own use of CHIRP and USB Serial connections in Linux. Now that I'm set up with CHIRP, I should be ready to move forward with the next phase of my HF station setup (which is way more interesting): *Antenna and Feed Line* design. 
+
+See you on the air,
+
+73 de KD7MTN
+
+-----
+
+Back to [Essays and Notes](/blog)

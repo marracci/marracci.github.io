@@ -9,7 +9,7 @@ image: /images/blog/chirp-yeasu-linux.png
 image_alt: "CHIRP Linux Yaesu"
 ---
 
-![sota-near-me interface](/images/blog/chirp-yeasu-linux.png)<br><br>
+![sota-near-me interface](/images/blog/chirp-yaesu-linux.png)<br><br>
 
 ## Why won't CHIRP see my Yaesu HT on Linux?
 
@@ -34,7 +34,7 @@ sudo dmesg | grep pl2303
 ```
 This would confirm which `/dev/ttyUSB*` port Linux assigned to the cable. I should see a line ending in `pl2303 converteer now attached to ttyUSB0` (or `ttyUSB1`).
 
-![dev/ttyUSB80](verify-port-linux-chirp.png)
+![dev/ttyUSB80](/images/blog/verify-port-linux-chirp.png)
 
 The output confirmed that the `pl2303` cable was registered, detected and attached to `ttyUSB0`.
 
@@ -59,7 +59,7 @@ Now that the Group chnage has been submitted, I had to reboot my Linux PC for ch
 
 After rebooting, I initiated the CHIRP app and plugged my SCU-35 cable into a USB port. In the `Radio` menu, I selected *Download from Radio*, and chose the `USB Serial Controller (ttyUSB0)` Port. Inserted the programming cable's 2.5mm plug into the radio jack, turned on the HT and clicked *OK* in CHIRP. The memories began to clone from the radio into CHIRP, and I was off to the races.
 
-![chirp-clone](select-port-vendor-model-chirp.png)
+![chirp-clone](/images/blog/select-port-vendor-model-chirp.png)
 
 Hope this helps you get started with your own use of CHIRP and USB Serial connections in Linux. Now that I'm set up with CHIRP, I should be ready to move forward with the next phase of my HF station setup (which is way more interesting): *Antenna and Feed Line* design. 
 

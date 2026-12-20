@@ -42,7 +42,7 @@ This would confirm which `/dev/ttyUSB*` port Linux assigned to the cable. I shou
 The output confirmed that the `pl2303` cable was registered, detected and attached to `ttyUSB0`.
 
 
-Step 2 was to **Grant Serial Port Poermissions**
+Step 2 was to **Grant Serial Port Permissions**
 
 ```
 sudo usermod -a -G dialout $USER

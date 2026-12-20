@@ -27,6 +27,12 @@ section h1, section h2, section h3, section h4, section h5, section h6 {
   max-width: 800px;
 }
 
+/* ---- Sidebar text: 16px ---- */
+header {
+  font-size: 16px;
+  line-height: 1.5;
+}
+
 /* ---- Images: up to the full 1000px ---- */
 section p:has(> img),
 section .post-list {

@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Serial Connection Setup for Yaesu HT with CHIRP on Linux"
+title: "USB Serial Connection Setup for Yaesu HT with CHIRP on Linux"
 date: 2026-12-20 07:45:00 -0700
 published: true
 tags: [geek, ham radio]

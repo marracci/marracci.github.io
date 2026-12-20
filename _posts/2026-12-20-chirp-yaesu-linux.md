@@ -11,9 +11,10 @@ image_alt: "CHIRP Linux Yaesu"
 
 ![sota-near-me interface](/images/blog/chirp-yaesu-linux.png)<br><br>
 
-## Why won't CHIRP see my Yaesu HT on Linux?
 
 Continuing with my Linux adventures, I'm wanting to expand the capabilities of the my Lenovo PC to support amateur radio tools. I am in the process of designing an HF radio station here at home: my fixed VHF-UHF station is built and runs great, and now with my General license in hand, I'm going to expand my shack to include HF capabilities. Part of my design is to utilize the Linux-based PC for station displays and logging, etc. The first part of that process is to add [CHIRP](https://chirpmyradio.com) for programming my radios. 
+
+## Why won't CHIRP see my Yaesu HT on Linux?
 
 Today, I installed CHIRP and connected my Yaesu Programming Cable so that I could clone my Yaesu HT locally. However, when I connected the cable to my HT and started the cloning process, nothing happened. What I found was that even though no new Linux drivers are neeeded for functionailty of the programming cable, the current user group permissions I have are not allowing me to use the dedicated USB port to request and receive data.
 

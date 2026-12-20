@@ -3,16 +3,57 @@
 
 @import "{{ site.theme }}";
 
-.post-list { list-style: none; padding: 0; margin: 0; }
-.post-item { margin-bottom: 2.5em; padding-bottom: 1.5em; border-bottom: 1px solid #e5e5e5; }
+/* ---- Layout: sidebar 270px, content column up to 1000px ---- */
+@media screen and (min-width: 961px) {
+  .wrapper {
+    width: auto;
+    max-width: 1360px;
+    padding: 0 40px;
+    box-sizing: border-box;
+  }
+  section {
+    width: calc(100% - 360px);
+    max-width: 1000px;
+  }
+}
+
+/* ---- Text: 16px, capped at 800px wide ---- */
+section {
+  font-size: 16px;
+  line-height: 1.6;
+}
+section p, section ul, section ol, section dl, section blockquote,
+section h1, section h2, section h3, section h4, section h5, section h6 {
+  max-width: 800px;
+}
+
+/* ---- Images: up to the full 1000px ---- */
+section p:has(> img),
+section .post-list {
+  max-width: 1000px;
+}
+section img { max-width: 100%; }
+
+/* ---- Blog / landing page post list ---- */
+.post-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.post-item {
+  margin-bottom: 2.5em;
+  padding-bottom: 1.5em;
+  border-bottom: 1px solid #e5e5e5;
+}
 .post-item:last-child { border-bottom: none; }
+.post-item h3 { margin: 0.6em 0 0.2em; }
+.post-item p { margin-top: 0.5em; }
+
 .post-thumb img {
   width: 100%;
-  height: 220px;
+  height: 360px;
   object-fit: cover;
-  border: none;          /* Minimal adds borders/padding to images by default */
+  border: none;
   padding: 0;
   border-radius: 4px;
 }
-.post-item h3 { margin: 0.6em 0 0.2em; }
-.post-item p { margin-top: 0.5em; }

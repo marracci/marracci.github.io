@@ -5,7 +5,7 @@ date: 2026-12-20 07:45:00 -0700
 published: true
 tags: [geek, ham radio]
 author: B.J. Marraccini
-image: /images/blog/chirp-yeasu-linux.png
+image: /images/blog/chirp-yaesu-linux.png
 image_alt: "CHIRP Linux Yaesu"
 ---
 

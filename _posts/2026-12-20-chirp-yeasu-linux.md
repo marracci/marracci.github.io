@@ -13,7 +13,9 @@ image_alt: "CHIRP Linux Yaesu"
 
 ## Why won't CHIRP see my Yaesu HT on Linux?
 
-Continuing with my Linux adventures, I am in the process of designing an HF station. Myfixed VHF-UHF station is built and runs great, and I'd like to expand my shack to include HF capabilities. Part of my design is to utilize my Linux PC for station displays and logging, etc. The first part of that process is to install [CHIRP](https://chirpmyradio.com) for programming my radios. Today, I installed CHIRP and connected my Yaesu Programming Cable so that I could clone my Yaesu HT locally. However, when I connected the cable to my HT and started the cloning process, nothing happened. 
+Continuing with my Linux adventures, I'm wanting to expand the capabilities of the Lenovo to support amateur radio tools. I am in the process of designing an HF radio station here at home: my fixed VHF-UHF station is built and runs great, and now with my General license in hand, I'm going to expand my shack to include HF capabilities. Part of my design is to utilize my Linux PC for station displays and logging, etc. The first part of that process is to add [CHIRP](https://chirpmyradio.com) for programming my radios. 
+
+Today, I installed CHIRP and connected my Yaesu Programming Cable so that I could clone my Yaesu HT locally. However, when I connected the cable to my HT and started the cloning process, nothing happened. What I found was that even though no new Linux drivers are neeeded for functionailty of the programming cable, the current user group permissions I have are not allowing me to use the dedicated USB port to request and receive data.
 
 ## Install CHIRP
 
@@ -21,7 +23,7 @@ I'm currently running Linux Mint 22.3 Cinnamon 64-bit. I used the on-board Softw
 
 ## Yaesu Programming Cable
 
-The programming cable for my HT is [Yaesu's SCU-35](https://www.dxengineering.com/part/yaesu/scu-35/3949822). It is a USB-to-serial cable with a Prolific PL2303 USB-to-serial chip. It is supported by the unmodified drivers USB in Windows and Linux. The cable uses 3.3 V voltage levels and is a two-wire cable, with GND on one wire and TxD and RxD wired together on the other wire. It plugs into the radio's "MIC" jack using a 2.5mm TRS plug. This cable, by the way, works great on my MacBook Pro  and is what I used on my old windows box.
+The programming cable for my HT is [Yaesu's SCU-35](https://www.dxengineering.com/part/yaesu/scu-35/3949822). It is a USB-to-serial cable with a Prolific PL2303 USB-to-serial chip. It is supported by the unmodified drivers USB in Windows and Linux. The cable uses 3.3 V voltage levels and is a two-wire cable, with GND on one wire and TxD and RxD wired together on the other wire. It plugs into the radio's "MIC" jack using a 2.5mm TRS plug. This cable, by the way, works great on my MacBook Pro and is what I used previously on my old windows box.
 
 ## Configuring USB port on Linux
 

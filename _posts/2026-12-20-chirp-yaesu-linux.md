@@ -16,7 +16,7 @@ Continuing with my Linux adventures, I'm wanting to expand the capabilities of t
 
 ## Why won't CHIRP see my Yaesu HT on Linux?
 
-Today, I installed CHIRP and connected my Yaesu Programming Cable so that I could clone my Yaesu HT locally. However, when I connected the cable to my HT and started the cloning process, nothing happened. What I found was that even though no new Linux drivers are needed for functionailty of the programming cable, the current user group permissions I have are not allowing me to use the dedicated USB port to request and receive data from the radios.
+Today, I installed CHIRP and connected my Yaesu Programming Cable so that I could clone my [Yaesu FT-65r](https://www.yaesu.com/product-detail.aspx?Model=FT-65R&CatName=VHF/UHF%20Handhelds) HT memories and frequencies locally. However, when I connected the cable to my HT and started the cloning process, nothing happened. What I found was that even though no new Linux drivers are needed for functionailty of the programming cable, the current user group permissions I have are not allowing me to use the dedicated USB port to request and receive data from the radios.
 
 ## Install CHIRP
 
@@ -24,7 +24,7 @@ I'm currently running Linux Mint 22.3 Cinnamon 64-bit. I used the on-board Softw
 
 ## Yaesu Programming Cable
 
-The programming cable for my HT is [Yaesu's SCU-35](https://www.dxengineering.com/part/yaesu/scu-35/3949822). It is a USB-to-serial cable with a *Prolific PL2303 USB-to-serial* chip. It is supported by the unmodified drivers USB in Windows and Linux. The cable uses 3.3 V voltage levels and is a two-wire cable, with GND on one wire and TxD and RxD wired together on the other wire. It plugs into the radio's "MIC" jack using a 2.5mm TRS plug. This cable, by the way, works great on my MacBook Pro and is what I used previously on my old windows box.
+The programming cable for my HT is [Yaesu's SCU-35](https://www.dxengineering.com/part/yaesu/scu-35/3949822). It is a USB-to-serial cable with a *Prolific PL2303 USB-to-serial* chip. It is supported by the unmodified drivers USB in Windows and Linux. The cable uses 3.3 V voltage levels and is a two-wire cable, with GND on one wire and TxD and RxD wired together on the other wire. It plugs into the radio's "MIC" jack using a 2.5mm TRS plug. This cable, by the way, worked great on my MacBook Pro without any additional configuration required, and is what I used previously on my old windows box (although that required a bunch of steps I'd rather forget).
 
 ## Configuring USB port on Linux
 
@@ -48,7 +48,7 @@ Now that we've identified the device, let's determine what USB port it is assign
 ```
 sudo dmesg | grep pl2303
 ```
-This would confirm which `/dev/ttyUSB*` port Linux assigned to the cable. I should see a line ending in `pl2303 converter now attached to ttyUSB0` (or `ttyUSB1`).
+For references, `dmesg` doesn't do initiate any system actions or modifications. It only reads a log. The Linux kernel keeps a running log in memory of what its hardware drivers do, and `dmesg` prints it. The registering and attaching already happened when I plugged the cable in or when the machine booted. Running `dmesg` just shows the record, so it's safe to run as often as you like and changes nothing. Therefore, this command confirms which `/dev/ttyUSB*` port Linux assigned to the cable. I see a line ending in `pl2303 converter now attached to ttyUSB0` (or `ttyUSB1`).
 
 ![dev/ttyUSB80](/images/blog/verify-port-linux-chirp.png)
 

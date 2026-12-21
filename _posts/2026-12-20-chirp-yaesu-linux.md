@@ -12,11 +12,11 @@ image_alt: "CHIRP Linux Yaesu"
 ![sota-near-me interface](/images/blog/chirp-yaesu-linux.png)<br><br>
 
 
-Continuing with my Linux adventures, I'm wanting to expand the capabilities of the my Lenovo PC to support amateur radio tools. I am in the process of designing an HF radio station here at home: my fixed VHF-UHF station is built and runs great, and now with my General license in hand, I'm going to expand my shack to include HF capabilities. Part of my design is to utilize the Linux-based PC for station displays and logging, etc. The first part of that process is to add [CHIRP](https://chirpmyradio.com) for programming my radios. 
+Continuing with my Linux adventures, I'm wanting to expand the capabilities of the my Lenovo PC to support amateur radio tools. I am in the process of designing an HF radio station here at home: my fixed VHF-UHF station is already built and runs great, and now with my General license in hand, I'm going to expand my shack to include HF capabilities. Part of my design is to utilize a Linux-based PC for station displays and logging, etc. The first part of that process is to add [CHIRP](https://chirpmyradio.com) for programming my radios. 
 
 ## Why won't CHIRP see my Yaesu HT on Linux?
 
-Today, I installed CHIRP and connected my Yaesu Programming Cable so that I could clone my Yaesu HT locally. However, when I connected the cable to my HT and started the cloning process, nothing happened. What I found was that even though no new Linux drivers are neeeded for functionailty of the programming cable, the current user group permissions I have are not allowing me to use the dedicated USB port to request and receive data.
+Today, I installed CHIRP and connected my Yaesu Programming Cable so that I could clone my Yaesu HT locally. However, when I connected the cable to my HT and started the cloning process, nothing happened. What I found was that even though no new Linux drivers are needed for functionailty of the programming cable, the current user group permissions I have are not allowing me to use the dedicated USB port to request and receive data from the radios.
 
 ## Install CHIRP
 
@@ -30,25 +30,38 @@ The programming cable for my HT is [Yaesu's SCU-35](https://www.dxengineering.co
 
 As I noted above, when I opened CHIRP and attempted to clone the memories from my FT-65r to my Linux PC, nothing happened. Even though Linux recognized the Serial cable, there still was a permissions issue.
 
-Step 1 was to **Verify the Assigned Port**
+Step 1: **Identify the Driver**
+
+The first thing to accomplish is to determine the system identifier for USB-to-serial cable. 
+
+```
+lsusb
+```
+This command lists out all of the ports and associated drivers. Since the Prolific cable has an integrated chip, it is listed as `Bus 001 Device 004: ID 067b:2303`. For the ID specifically (_067b:2303_), the first half is the maker's ID (_067b_ is assigned to Prolific) and the second half is the product ID (_2303_ is the PL2303 chip). NOTE: If the cable did not have a chip (a plain cable/wires only), it would not appear as a device in the list.
+
+![port and driver list](/images/blog/list-usb-port-devices-linux.png)
+
+Step 2: **Verify the Assigned Port**
+
+Now that we've identified the device, let's determine what USB port it is assigned to.
 
 ```
 sudo dmesg | grep pl2303
 ```
-This would confirm which `/dev/ttyUSB*` port Linux assigned to the cable. I should see a line ending in `pl2303 converteer now attached to ttyUSB0` (or `ttyUSB1`).
+This would confirm which `/dev/ttyUSB*` port Linux assigned to the cable. I should see a line ending in `pl2303 converter now attached to ttyUSB0` (or `ttyUSB1`).
 
 ![dev/ttyUSB80](/images/blog/verify-port-linux-chirp.png)
 
 The output confirmed that the `pl2303` cable was registered, detected and attached to `ttyUSB0`.
 
 
-Step 2 was to **Grant Serial Port Permissions**
+Step 3: **Grant Serial Port Permissions**
 
 ```
 sudo usermod -a -G dialout $USER
 ```
 
-By default, standard user accounts do not have permission to read or write to `/dev/ttyUSB0`. We have to add our user to the `dialout` group, which is a system group that grants non-root users read/write access to serial ports and USB-to-serial devices. Previously this was for dial-up modems in the past; today it is used form hardware, microcontrollers and terminal tools.
+By default, standard user accounts do not have permission to read or write to `/dev/ttyUSB0`. We have to add our user to the `dialout` group, which is a system group that grants non-root users read/write access to serial ports and USB-to-serial devices. Previously this was for dial-up modems of the past; today it is used for hardware, microcontrollers and terminal tools.
 
 To confirm my user was added to the `dialout` group, I piped the output of `groups` to my terminal:
 

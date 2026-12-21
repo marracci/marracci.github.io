@@ -37,7 +37,7 @@ The first thing to accomplish is to determine the system identifier for USB-to-s
 ```
 lsusb
 ```
-This command lists out all of the ports and associated drivers. Since the Prolific cable has an integrated chip, it is listed as `Bus 001 Device 004: ID 067b:2303`. For the ID specifically (_067b:2303_), the first half is the maker's ID (_067b_ is assigned to Prolific) and the second half is the product ID (_2303_ is the PL2303 chip). NOTE: If the cable did not have a chip (a plain cable/wires only), it would not appear as a device in the list.
+This command lists out all of the devices and associated drivers. Since the Prolific cable has an integrated chip, it is listed as `Bus 001 Device 004: ID 067b:2303`. For the ID specifically (_067b:2303_), the first half is the maker's ID (_067b_ is assigned to Prolific) and the second half is the product ID (_2303_ is the PL2303 chip). NOTE: If the cable did not have a chip (a plain cable/wires only), it would not appear as a device in the list.
 
 ![port and driver list](/images/blog/list-usb-port-devices-linux.png)
 
@@ -48,7 +48,7 @@ Now that we've identified the device, let's determine what USB port it is assign
 ```
 sudo dmesg | grep pl2303
 ```
-For references, `dmesg` doesn't do initiate any system actions or modifications. It only reads a log. The Linux kernel keeps a running log in memory of what its hardware drivers do, and `dmesg` prints it. The registering and attaching already happened when I plugged the cable in or when the machine booted. Running `dmesg` just shows the record, so it's safe to run as often as you like and changes nothing. Therefore, this command confirms which `/dev/ttyUSB*` port Linux assigned to the cable. I see a line ending in `pl2303 converter now attached to ttyUSB0` (or `ttyUSB1`).
+For references, `dmesg` doesn't initiate any system modifications. It only reads a log. The Linux kernel keeps a running log in memory of what its hardware drivers do, and `dmesg` prints it. The registering and attaching already happened when I plugged the cable in or when the machine booted. Therefore, this output of this command confirms which `/dev/ttyUSB*` port Linux assigned to the cable. I see a line ending in `pl2303 converter now attached to ttyUSB0` (or `ttyUSB1`).
 
 ![dev/ttyUSB80](/images/blog/verify-port-linux-chirp.png)
 
@@ -68,8 +68,9 @@ To confirm my user was added to the `dialout` group, I piped the output of `grou
 ```
 groups | grep -w dialout
 ```
+![dialout-group](/images/blog/usb-dialout-group-confirm.png)
 
-Now that the Group change has been submitted, I had to reboot my Linux PC for changes to take effect.
+Now that my user has been added to the `dialout` group, I had to reboot my Linux PC for changes to take effect.
 
 ## Cloning memories to local
 

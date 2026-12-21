@@ -12,7 +12,7 @@ image_alt: "CHIRP Linux Yaesu"
 ![sota-near-me interface](/images/blog/chirp-yaesu-linux.png)<br><br>
 
 
-Continuing with my Linux adventures, I'm wanting to expand the capabilities of the my Lenovo PC to support amateur radio tools. I am in the process of designing an HF radio station here at home: my fixed VHF-UHF station is already built and runs great, and now with my General license in hand, I'm going to expand my shack to include HF capabilities. Part of my design is to utilize a Linux-based PC for station displays and logging, etc. The first part of that process is to add [CHIRP](https://chirpmyradio.com) for programming my radios. 
+Continuing with my Linux adventures, I'm wanting to expand the capabilities of the my Lenovo PC to support amateur radio tools. I am in the process of designing an HF radio station here at home: my fixed VHF-UHF station is already built and runs great, and now with my General license in hand, I'm going to expand my shack to include HF capabilities. Part of my design is to utilize a Linux-based PC for station displays and logging, etc. A related part of that process is to add [CHIRP](https://chirpmyradio.com) for programming my radios. 
 
 ## Why won't CHIRP see my Yaesu HT on Linux?
 

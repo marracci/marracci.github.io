@@ -1,9 +1,9 @@
 ---
 layout: default
-title: "Essays and Notes"
+title: "Essays"
 permalink: /blog/
 ---
 
-### Recent Entries
+<meta http-equiv="refresh" content="0; url=https://marracci.substack.com">
 
-{% include recent-posts.html %}
+My essays and how-tos are now on [Substack](https://marracci.substack.com).

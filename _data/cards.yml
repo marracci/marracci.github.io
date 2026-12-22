@@ -1,0 +1,28 @@
+# The cards on the home page, in the order they appear.
+# To change a card, edit its lines here. To add one, copy a block of four lines.
+# To remove one, delete its block. Pictures look best at 600 x 400 or larger.
+
+- title: "CV"
+  text: "Spatial, data and information systems work."
+  image: /images/cards/cv.jpg
+  link: /cv/
+
+- title: "Essays"
+  text: "Stories from the mountains, the coast and home."
+  image: /images/cards/essays.jpg
+  link: https://marracci.substack.com
+
+- title: "Photography"
+  text: "My photography portfolio, Terravisto."
+  image: /images/cards/photography.jpg
+  link: https://terravisto.com
+
+- title: "Spatial"
+  text: "Maps, GIS notes and how-tos."
+  image: /images/cards/spatial.jpg
+  link: https://marracci.substack.com/s/spatial
+
+- title: "Ham Radio"
+  text: "Radio how-tos and Summits on the Air."
+  image: /images/cards/ham-radio.jpg
+  link: https://marracci.substack.com/s/ham-radio

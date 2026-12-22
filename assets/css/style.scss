@@ -63,3 +63,34 @@ section img { max-width: 100%; }
   padding: 0;
   border-radius: 4px;
 }
+
+/* ---- Home page cards and Subscribe button ---- */
+.home-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px 24px;
+  margin: 24px 0 32px;
+}
+a.home-card, a.home-card:hover, a.home-card:focus { color: #595959; font-weight: 400; }
+.home-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: 4px;
+}
+.home-card strong { display: block; margin: 10px 0 2px; font-size: 18px; color: #267CB9; }
+.home-card:hover strong, .home-card:focus strong { color: #069; text-decoration: underline; }
+.home-card span { display: block; line-height: 1.45; }
+a.subscribe-button, a.subscribe-button:hover, a.subscribe-button:focus {
+  display: inline-block;
+  padding: 10px 24px;
+  border-radius: 4px;
+  background: #1f6a9e;
+  color: #fff;
+  font-weight: 700;
+}
+a.subscribe-button:hover, a.subscribe-button:focus { background: #069; }
+@media screen and (max-width: 600px) {
+  .home-cards { grid-template-columns: repeat(2, 1fr); gap: 24px 16px; }
+}

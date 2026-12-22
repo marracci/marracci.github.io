@@ -11,8 +11,14 @@
 **Find me on: [Foto App](https://the.fotoapp.co/marracci) | [LinkedIn](https://linkedin.com/in/bjmarraccini) | [Spotify](https://open.spotify.com/user/361q79aayxdmjc84gt9k1ulbh?si=De5_35ILQAWvwtmyqn74-A&utm_source=copy-link) | [QRZ](https://www.qrz.com/db/KD7MTN)**
 
 ----------
-### Recent Entries
+<div class="home-cards">
+{% for card in site.data.cards %}
+<a class="home-card" href="{{ card.link }}">
+<img src="{{ card.image }}" alt="">
+<strong>{{ card.title }}</strong>
+<span>{{ card.text }}</span>
+</a>
+{% endfor %}
+</div>
 
-{% include recent-posts.html limit=3 %}
-
-[See all entries →]({{ '/blog/' | relative_url }})
+<p><a class="subscribe-button" href="https://marracci.substack.com/subscribe">Subscribe</a></p>

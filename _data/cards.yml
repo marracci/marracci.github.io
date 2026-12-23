@@ -12,15 +12,15 @@
   image: /images/cards/essays.jpg
   link: https://marracci.substack.com
 
-- title: "Photography"
-  text: "My photography portfolio, Terravisto."
-  image: /images/cards/photography.jpg
-  link: https://terravisto.com
-
 - title: "Spatial"
   text: "Maps, GIS notes and how-tos."
   image: /images/cards/spatial.png
   link: https://marracci.substack.com/s/spatial
+
+- title: "Photography"
+  text: "My photography portfolio, Terravisto."
+  image: /images/cards/photography.jpg
+  link: https://terravisto.com
 
 - title: "Ham Radio"
   text: "Radio how-tos and Summits on the Air."

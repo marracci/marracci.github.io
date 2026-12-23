@@ -1,5 +1,5 @@
 
-#### _Una Vita, Vivila._ / _One Life, Live It._
+## _Una Vita, Vivila._ / _One Life, Live It._
 
 
 [![Twilight blues and layers of ridgelines leading up to Mount Adams in the Dark Divide of Washington State](/photography/bj-marraccini-kaleidavista.jpg)](https://terravisto.com)

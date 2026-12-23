@@ -5,6 +5,7 @@
 [![Twilight blues and layers of ridgelines leading up to Mount Adams in the Dark Divide of Washington State](/photography/bj-marraccini-kaleidavista.jpg)](https://terravisto.com)
 
 *Pahto looming across the Dark Divide, Washington State*
+
 ----------
 
 ## About Me

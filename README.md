@@ -8,7 +8,7 @@
 
 ----------
 
-## About Me
+#### About Me
 
 I explore nature on foot, snowboards and mountain bikes, and I like to read and create maps about the physical world. The outdoors are my gravity. They’ve helped define who I am, and their frequencies are where I find healing.
 

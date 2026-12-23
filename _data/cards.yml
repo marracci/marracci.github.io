@@ -4,7 +4,7 @@
 
 - title: "CV"
   text: "Spatial, data and information systems work."
-  image: /images/cards/cv.jpg
+  image: /images/cards/cv-layers.jpg
   link: /cv/
 
 - title: "Essays"
@@ -19,7 +19,7 @@
 
 - title: "Spatial"
   text: "Maps, GIS notes and how-tos."
-  image: /images/cards/spatial.jpg
+  image: /images/cards/spatial.png
   link: https://marracci.substack.com/s/spatial
 
 - title: "Ham Radio"

@@ -26,3 +26,8 @@
   text: "Radio how-tos and Summits on the Air."
   image: /images/cards/ham-radio.png
   link: https://marracci.substack.com/s/ham-radio
+
+- title: "Colorado Historic Snowfall"
+  text: "Seasonal history, mean and variations for 1981-2010."
+  image: /images/cards/snowfall.png
+  link: /Colorado_Snowfall_Geodata-1980-2010/

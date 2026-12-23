@@ -2,25 +2,26 @@
 # To change a card, edit its lines here. To add one, copy a block of four lines.
 # To remove one, delete its block. Pictures look best at 600 x 400 or larger.
 
-- title: "Resume / CV"
-  text: "Spatial, data and information systems work."
-  image: /images/cards/cv-resume.jpg
-  link: /cv/
 
-- title: "Spatial"
-  text: "Maps, GIS notes and observations."
-  image: /images/cards/spatial.jpg
-  link: https://marracci.substack.com/s/spatial
+- title: "Photography"
+  text: "Outdoor, Nature and Landscapes."
+  image: /images/cards/photography.jpg
+  link: https://terravisto.com
 
 - title: "Essays"
   text: "Stories from the mountains, the coast and home."
   image: /images/cards/essays.jpg
   link: https://marracci.substack.com
 
-- title: "Photography"
-  text: "Outdoor, Nature and Landscapes."
-  image: /images/cards/photography.jpg
-  link: https://terravisto.com
+- title: "Resume / CV"
+  text: "Spatial, data and information systems work."
+  image: /images/cards/cv-resume.jpg
+  link: /cv/
+  
+- title: "Spatial"
+  text: "Maps, GIS notes and observations."
+  image: /images/cards/spatial.jpg
+  link: https://marracci.substack.com/s/spatial
 
 - title: "Ham Radio"
   text: "Radio configs and SOTA stuff."

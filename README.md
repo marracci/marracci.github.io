@@ -21,4 +21,5 @@
 {% endfor %}
 </div>
 
-<p><a class="subscribe-button" href="https://marracci.substack.com/subscribe">Subscribe</a></p>
+----------
+<p><a class="subscribe-button" href="https://marracci.substack.com/subscribe">Subscribe for Updates</a></p>

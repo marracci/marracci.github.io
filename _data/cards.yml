@@ -17,13 +17,13 @@
   image: /images/cards/essays.jpg
   link: https://marracci.substack.com
 
-- title: "Photo Portfolio"
-  text: "Outdoor and Nature Photography."
+- title: "Photography"
+  text: "Outdoor, Nature and Landscapes."
   image: /images/cards/photography.jpg
   link: https://terravisto.com
 
 - title: "Ham Radio"
-  text: "Radio configs and Summits on the Air."
+  text: "Radio configs and SOTA stuff."
   image: /images/cards/ham-radio.png
   link: https://marracci.substack.com/s/ham-radio
 

@@ -9,24 +9,19 @@
   link: https://terravisto.com
 
 - title: "Field Notes"
-  text: "Stories from the mountains, the coast and home."
+  text: "Stories from the mountains, coasts and home."
   image: /images/cards/essays.jpg
   link: https://marracci.substack.com
+
+- title: "Line of Sight"
+  text: "Dispatches from the realms of geaspatial and ham radio."
+  image: /images/cards/line-of-sight.jpg
+  link: https://marracci.substack.com/s/line-of-sight
 
 - title: "Resume / CV"
   text: "Spatial, data and information systems work."
   image: /images/cards/cv-resume.jpg
   link: /cv/
-  
-- title: "Spatial"
-  text: "Maps, GIS notes and observations."
-  image: /images/cards/spatial.jpg
-  link: https://marracci.substack.com/s/spatial
-
-- title: "Ham Radio"
-  text: "Radio configs and SOTA stuff."
-  image: /images/cards/ham-radio.png
-  link: https://marracci.substack.com/s/ham-radio
 
 - title: "Colorado Historic Snowfall"
   text: "Seasonal history, mean and variations for 1981-2010."
